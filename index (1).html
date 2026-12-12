@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Ильдар и Камила</title>
+<meta property="og:title" content="Ильдар и Камила приглашают на свадьбу">
+<meta property="og:description" content="21 января, Санкт-Петербург">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,300;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one centered column. Light pastel only (blush, peach, sage, lilac), dusty-rose accent, arch-shaped photo as the focal point. */
+  :root {
+    --bg: #fdf9f6;
+    --surface: #fffdfb;
+    --soft: #f8e9e8;
+    --peach: #fbeee3;
+    --sage: #eaf1ea;
+    --lilac: #f0eaf6;
+    --ink: #3d3340;
+    --muted: #7a6b78;
+    --line: #efe2e0;
+    --accent: #a8626f;
+    --on-accent: #ffffff;
+    --error: #b3261e;
+    --font-display: "Cormorant Garamond", "Times New Roman", serif;
+    --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2 { text-wrap: balance; }
+
+  .wrap {
+    max-width: 40rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  section { padding-block: 3rem; }
+
+  /* Hero */
+  .hero {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 3rem);
+    padding-bottom: 1rem;
+    text-align: center;
+    background:
+      radial-gradient(ellipse 70% 60% at 15% 0%, var(--soft), transparent 70%),
+      radial-gradient(ellipse 60% 55% at 90% 10%, var(--lilac), transparent 70%),
+      radial-gradient(ellipse 70% 50% at 50% 100%, var(--peach), transparent 75%);
+  }
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .names {
+    margin-top: 1.25rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(3.3rem, 15vw, 6.4rem);
+    line-height: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    column-gap: 0.28em;
+  }
+  .names .amp { color: var(--accent); font-weight: 400; }
+  .lead {
+    margin: 1.5rem auto 0;
+    max-width: 26rem;
+    color: var(--muted);
+    font-size: 1.1rem;
+    text-wrap: balance;
+  }
+  .date {
+    margin-top: 1.75rem;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+  .city { color: var(--muted); }
+
+  /* Photo */
+  .photo-section { padding-block: 2rem 1rem; }
+  .photo-frame {
+    position: relative;
+    width: min(21rem, 100%);
+    aspect-ratio: 4 / 5;
+    margin: 0 auto;
+    border-radius: 999px 999px 1.25rem 1.25rem;
+    overflow: hidden;
+    background: linear-gradient(170deg, var(--soft), var(--surface));
+    border: 1px solid var(--line);
+  }
+  .photo-frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .photo-ph {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.6rem;
+    padding: 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .photo-ph svg { width: 2.4rem; height: 2.4rem; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+
+  /* Countdown */
+  .countdown-section { text-align: center; }
+  .timer {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem;
+    max-width: 24rem;
+    margin: 0 auto;
+  }
+  .cell {
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    padding: 0.8rem 0.25rem 0.65rem;
+  }
+  .cell b {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .cell span { font-size: 0.76rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .timer-note { font-family: var(--font-display); font-size: 1.8rem; font-style: italic; }
+
+  h2 {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 2.1rem;
+    line-height: 1.15;
+    margin-bottom: 1.75rem;
+    text-align: center;
+  }
+
+  /* Program */
+  .events { display: grid; gap: 1.25rem; }
+  .event:nth-child(1) { --tint: var(--peach); }
+  .event:nth-child(2) { --tint: var(--sage); }
+  .event {
+    background: var(--tint, var(--surface));
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: 1.6rem 1.4rem;
+    text-align: center;
+  }
+  .event .time {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .event h3 { margin-top: 0.6rem; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .event .venue { margin-top: 0.7rem; font-family: var(--font-display); font-style: italic; font-size: 1.8rem; line-height: 1.2; }
+  .event .addr { margin-top: 0.4rem; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.25rem; }
+
+  .btn {
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.7rem 1.25rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: var(--accent); }
+  .btn:disabled { opacity: 0.6; cursor: default; transform: none; }
+  .status { min-height: 1.4em; margin-top: 0.6rem; font-size: 0.9rem; color: var(--muted); text-align: center; }
+
+  /* Form */
+  .rsvp-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: 1.75rem 1.25rem;
+    box-shadow: 0 10px 30px -18px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  .rsvp-intro { text-align: center; color: var(--muted); margin: -0.75rem auto 1.75rem; max-width: 28rem; text-wrap: balance; }
+  form { display: grid; gap: 1.4rem; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { font-weight: 600; font-size: 0.95rem; display: block; margin-bottom: 0.5rem; padding: 0; }
+  .field { display: grid; gap: 0.35rem; min-width: 0; }
+  .field label { font-weight: 600; font-size: 0.92rem; }
+  input[type="text"], select, textarea {
+    font: inherit;
+    width: 100%;
+    min-width: 0;
+    padding: 0.7rem 0.85rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+  }
+  textarea { resize: vertical; min-height: 5rem; }
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.6rem; }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 0.65rem;
+    background: var(--bg);
+    cursor: pointer;
+    min-width: 0;
+  }
+  .choice input { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; flex: none; margin: 0; }
+  .choice:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--bg)); }
+  .person { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+  .sub { display: grid; gap: 1.4rem; }
+  .error { color: var(--error); font-size: 0.92rem; min-height: 1.3em; }
+  .hint { color: var(--muted); font-size: 0.9rem; }
+  .owner-note { margin-top: 0.75rem; color: var(--muted); font-size: 0.8rem; }
+  .thanks { font-family: var(--font-display); font-style: italic; font-size: 1.9rem; line-height: 1.2; margin-bottom: 0.5rem; }
+  .result textarea { min-height: 11rem; font-size: 0.92rem; margin-top: 0.75rem; }
+  .contacts { list-style: none; margin: 0.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+  .contacts a { color: var(--accent); font-weight: 600; }
+
+  /* Музыка */
+  .music {
+    position: fixed;
+    right: calc(1rem + env(safe-area-inset-right, 0px));
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--accent);
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  .music svg { width: 1.1rem; height: 1.1rem; fill: currentColor; flex: none; }
+  .music .ic-pause { display: none; }
+  .music[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .music[aria-pressed="true"] .ic-play { display: none; }
+  .music[aria-pressed="true"] .ic-pause { display: block; }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  footer { text-align: center; padding-block: 2.5rem 3rem; color: var(--muted); background: linear-gradient(180deg, var(--bg), var(--soft)); }
+  footer .sign { font-family: var(--font-display); font-style: italic; font-size: 1.8rem; color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Приглашение на свадьбу</p>
+    <h1 class="names"><span>Ильдар</span><span class="amp">&amp;</span><span>Камила</span></h1>
+    <p class="lead">Дорогие родные и друзья! Мы создаём семью и будем счастливы разделить этот день с вами.</p>
+    <p class="date"><time datetime="2027-01-21">21 января 2027</time></p>
+    <p class="city">Санкт-Петербург</p>
+  </div>
+</header>
+
+<main>
+  <!-- ФОТО: положите файл photo.jpg рядом с index.html (инструкция в сообщении от Claude). -->
+  <section class="photo-section" aria-label="Фотография">
+    <div class="wrap">
+      <div class="photo-frame">
+        <div class="photo-ph">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <span>Здесь будет ваша фотография</span>
+        </div>
+        <img id="photo" src="photo.jpg" alt="Ильдар и Камила" width="840" height="1050" loading="eager" onerror="this.remove()">
+      </div>
+    </div>
+  </section>
+
+  <section class="countdown-section" aria-label="До свадьбы">
+    <div class="wrap">
+      <h2>До нашей свадьбы</h2>
+      <div class="timer" id="timer" role="timer">
+        <div class="cell"><b id="t-d">–</b><span>дней</span></div>
+        <div class="cell"><b id="t-h">–</b><span>часов</span></div>
+        <div class="cell"><b id="t-m">–</b><span>минут</span></div>
+        <div class="cell"><b id="t-s">–</b><span>секунд</span></div>
+      </div>
+      <p class="timer-note" id="timer-note" hidden></p>
+    </div>
+  </section>
+
+  <section id="program">
+    <div class="wrap">
+      <h2>Программа дня</h2>
+      <div class="events">
+
+        <article class="event" data-q="Санкт-Петербург, Фурштатская улица, 52" data-copy="Дворец бракосочетания №2, Фурштатская улица, 52, Санкт-Петербург">
+          <p class="time">16:00</p>
+          <h3>Церемония</h3>
+          <p class="venue">Дворец бракосочетания №2</p>
+          <p class="addr">Фурштатская улица, 52, Санкт-Петербург</p>
+          <div class="actions">
+            <a class="btn" data-map="ya" href="#program" target="_blank" rel="noopener">Яндекс Карты</a>
+            <a class="btn ghost" data-map="g" href="#program" target="_blank" rel="noopener">Google Maps</a>
+            <button class="btn ghost" type="button" data-copy-btn>Скопировать адрес</button>
+          </div>
+          <p class="status" aria-live="polite"></p>
+        </article>
+
+        <article class="event" data-q="Санкт-Петербург, набережная Обводного канала, 199-201 литера Е" data-copy="Ресторан «Весенний», Обводный двор, набережная Обводного канала, 199–201 лит. Е, Екатерингофский, 3 этаж, 190020, Санкт-Петербург">
+          <p class="time">17:00</p>
+          <h3>Банкет</h3>
+          <p class="venue">Ресторан «Весенний»</p>
+          <p class="addr">Обводный двор, набережная Обводного канала, 199–201 лит. Е, Екатерингофский, 3&nbsp;этаж, 190020, Санкт-Петербург</p>
+          <div class="actions">
+            <a class="btn" data-map="ya" href="#program" target="_blank" rel="noopener">Яндекс Карты</a>
+            <a class="btn ghost" data-map="g" href="#program" target="_blank" rel="noopener">Google Maps</a>
+            <button class="btn ghost" type="button" data-copy-btn>Скопировать адрес</button>
+          </div>
+          <p class="status" aria-live="polite"></p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="rsvp">
+    <div class="wrap">
+      <h2>Вы придёте?</h2>
+      <p class="rsvp-intro">Пожалуйста, ответьте, чтобы мы могли заранее всё подготовить.</p>
+      <div class="rsvp-card">
+        <form id="rsvp-form" novalidate>
+          <div class="field">
+            <label for="guest-name">Ваше имя</label>
+            <input type="text" id="guest-name" autocomplete="name" placeholder="Например, Анна Петрова">
+          </div>
+
+          <fieldset>
+            <legend>Сможете быть с нами?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="attend" value="yes"> С радостью приду</label>
+              <label class="choice"><input type="radio" name="attend" value="no"> К сожалению, не смогу</label>
+            </div>
+          </fieldset>
+
+          <div class="sub" id="yes-block" hidden>
+            <div class="field">
+              <label for="my-dish">Что выберете на горячее?</label>
+              <select id="my-dish">
+                <optgroup label="Мясо">
+                  <option value="говядина">Говядина</option>
+                  <option value="курица">Курица</option>
+                </optgroup>
+                <option value="рыба">Рыба</option>
+                <option value="вегетарианское блюдо">Вегетарианское блюдо</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="extra-count">Сколько гостей придёт с вами?</label>
+              <select id="extra-count">
+                <option value="0">Приду один или одна</option>
+                <option value="1">Ещё 1 человек</option>
+                <option value="2">Ещё 2 человека</option>
+                <option value="3">Ещё 3 человека</option>
+              </select>
+              <div id="extra-rows"></div>
+            </div>
+
+            <fieldset>
+              <legend>Что любите пить?</legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="drink" value="шампанское"> Шампанское</label>
+                <label class="choice"><input type="checkbox" name="drink" value="красное вино"> Красное вино</label>
+                <label class="choice"><input type="checkbox" name="drink" value="белое вино"> Белое вино</label>
+                <label class="choice"><input type="checkbox" name="drink" value="крепкие напитки"> Крепкие напитки</label>
+                <label class="choice"><input type="checkbox" name="drink" value="безалкогольные напитки"> Без алкоголя</label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="allergies">Аллергии и ограничения в еде</label>
+              <textarea id="allergies" placeholder="Например, не ем орехи. Если ничего нет, оставьте пустым."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="song">Какую музыкальную композицию вы хотели бы услышать?</label>
+              <input type="text" id="song" autocomplete="off" placeholder="Исполнитель и название">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="note">Пожелание или вопрос для нас</label>
+            <textarea id="note" placeholder="Необязательно"></textarea>
+          </div>
+
+          <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label for="website">Оставьте это поле пустым</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          <p class="error" id="form-error" role="alert"></p>
+          <button class="btn" type="submit" id="send-btn">Отправить ответ</button>
+        </form>
+
+        <div class="result" id="result" hidden>
+          <p class="thanks" id="result-title" tabindex="-1"></p>
+          <p class="hint" id="result-hint"></p>
+          <div id="manual" hidden>
+            <textarea id="result-text" readonly aria-label="Текст ответа"></textarea>
+            <ul class="contacts" id="contacts"></ul>
+            <div class="actions" style="justify-content:flex-start">
+              <button class="btn" type="button" id="copy-result">Скопировать ответ</button>
+            </div>
+            <p class="status" id="result-status" aria-live="polite" style="text-align:left"></p>
+            <p class="owner-note" id="owner-note" hidden></p>
+          </div>
+          <div class="actions" style="justify-content:flex-start">
+            <button class="btn ghost" type="button" id="again">Заполнить ещё раз</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="sign">С любовью, Ильдар и Камила</p>
+    <p>21 января 2027 · Санкт-Петербург</p>
+  </div>
+</footer>
+
+<!-- МУЗЫКА: положите файл music.mp3 рядом с index.html. Если файла нет, кнопка не показывается. -->
+<audio id="bgm" src="music.mp3" loop preload="metadata"></audio>
+<button class="music" id="music-btn" type="button" aria-pressed="false" hidden>
+  <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12.2A3 3 0 1 1 17 14V7.3L11 8.5V18a3 3 0 1 1-2-2.8z"/></svg>
+  <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+  <span id="music-label">Музыка</span>
+</button>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+
+  // ШАГ 1. Вставьте между кавычками адрес веб-приложения из Google Apps Script
+  // (он заканчивается на /exec). Пока адрес пустой, форма только готовит текст
+  // ответа, который гость отправит вам сам.
+  var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxVJ0ry5GIsIQNWq-_Am0AZqAJZeXIDFidOxosR5SZvUgjnV2ojAca3XD-4VwrhiUYCGw/exec";
+
+  // ШАГ 2 (необязательно). Ссылки на ваши мессенджеры для запасного варианта.
+  // Пример: { label: "Ильдар в Telegram", href: "https://t.me/username" }
+  var CONTACTS = [];
+
+  // Начало церемонии по петербургскому времени (UTC+3)
+  var WEDDING_START = new Date("2027-01-21T16:00:00+03:00").getTime();
+
+  /* Музыка: кнопка появляется, только если файл music.mp3 найден */
+  (function () {
+    var audio = $("#bgm"), btn = $("#music-btn"), label = $("#music-label");
+    if (!audio || !btn) return;
+    audio.volume = 0.6;
+    function set(on) {
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      label.textContent = on ? "Пауза" : "Музыка";
+    }
+    audio.addEventListener("loadedmetadata", function () { btn.hidden = false; });
+    audio.addEventListener("error", function () { btn.hidden = true; });
+    if (audio.readyState >= 1) btn.hidden = false;
+    btn.addEventListener("click", function () {
+      if (audio.paused) {
+        var pr = audio.play();
+        if (pr && pr.then) pr.then(function () { set(true); }, function () { set(false); });
+        else set(true);
+      } else {
+        audio.pause();
+        set(false);
+      }
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden && !audio.paused) { audio.pause(); set(false); }
+    });
+  })();
+
+  /* Фото: если файла photo.jpg нет, остаётся заглушка */
+  (function () {
+    var img = $("#photo");
+    if (img && img.complete && img.naturalWidth === 0) img.remove();
+  })();
+
+  /* Обратный отсчёт */
+  (function () {
+    var d = $("#t-d"), h = $("#t-h"), m = $("#t-m"), s = $("#t-s");
+    var timer = $("#timer"), note = $("#timer-note");
+    function pad(n) { return n < 10 ? "0" + n : String(n); }
+    function tick() {
+      var left = WEDDING_START - Date.now();
+      if (left <= 0) {
+        timer.hidden = true;
+        note.hidden = false;
+        note.textContent = Date.now() < WEDDING_START + 24 * 3600 * 1000
+          ? "Сегодня наш день"
+          : "Спасибо, что были с нами";
+        return false;
+      }
+      var t = Math.floor(left / 1000);
+      d.textContent = Math.floor(t / 86400);
+      h.textContent = pad(Math.floor(t % 86400 / 3600));
+      m.textContent = pad(Math.floor(t % 3600 / 60));
+      s.textContent = pad(t % 60);
+      return true;
+    }
+    if (tick()) {
+      var id = setInterval(function () { if (!tick()) clearInterval(id); }, 1000);
+    }
+  })();
+
+  /* Карты и копирование адреса */
+  Array.prototype.forEach.call(document.querySelectorAll(".event"), function (ev) {
+    var q = encodeURIComponent(ev.getAttribute("data-q"));
+    ev.querySelector('[data-map="ya"]').href = "https://yandex.ru/maps/?text=" + q;
+    ev.querySelector('[data-map="g"]').href = "https://www.google.com/maps/search/?api=1&query=" + q;
+    var st = ev.querySelector(".status");
+    var text = ev.getAttribute("data-copy");
+    ev.querySelector("[data-copy-btn]").addEventListener("click", function () {
+      var fail = function () { st.textContent = text; };
+      try {
+        navigator.clipboard.writeText(text).then(function () { st.textContent = "Адрес скопирован"; }, fail);
+      } catch (e) { fail(); }
+    });
+  });
+
+  /* Форма */
+  var form = $("#rsvp-form");
+  var yesBlock = $("#yes-block");
+  var extra = $("#extra-count");
+  var rows = $("#extra-rows");
+  var sendBtn = $("#send-btn");
+  var dishOptions =
+    '<optgroup label="Мясо">' +
+    '<option value="говядина">Говядина</option>' +
+    '<option value="курица">Курица</option>' +
+    '</optgroup>' +
+    '<option value="рыба">Рыба</option>' +
+    '<option value="вегетарианское блюдо">Вегетарианское блюдо</option>';
+
+  function syncRows() {
+    var n = parseInt(extra.value, 10) || 0;
+    while (rows.children.length > n) rows.lastElementChild.remove();
+    while (rows.children.length < n) {
+      var i = rows.children.length + 1;
+      var row = document.createElement("div");
+      row.className = "person";
+      row.innerHTML =
+        '<div class="field"><label for="ex-name-' + i + '">Имя гостя ' + i + '</label>' +
+        '<input type="text" id="ex-name-' + i + '" autocomplete="off"></div>' +
+        '<div class="field"><label for="ex-dish-' + i + '">Горячее</label>' +
+        '<select id="ex-dish-' + i + '">' + dishOptions + '</select></div>';
+      rows.appendChild(row);
+    }
+  }
+  extra.addEventListener("change", syncRows);
+
+  function attendValue() {
+    var c = form.querySelector('input[name="attend"]:checked');
+    return c ? c.value : "";
+  }
+  form.addEventListener("change", function (e) {
+    if (e.target && e.target.name === "attend") yesBlock.hidden = attendValue() !== "yes";
+  });
+
+  function showError(msg, field) {
+    $("#form-error").textContent = msg;
+    if (field) field.focus();
+  }
+
+  function buildText(p) {
+    var lines = ["Здравствуйте! Отвечаю на приглашение на свадьбу Ильдара и Камилы, 21 января."];
+    if (p.attend === "no") {
+      lines.push("Меня зовут " + p.name + ". К сожалению, прийти не смогу.");
+    } else {
+      lines.push("Приду с радостью. Нас будет: " + p.guests.length + ".");
+      p.guests.forEach(function (g, idx) {
+        lines.push((idx + 1) + ". " + g.name + ", горячее: " + g.dish);
+      });
+      if (p.drinks.length) lines.push("Напитки: " + p.drinks.join(", ") + ".");
+      if (p.allergies) lines.push("Аллергии и ограничения: " + p.allergies);
+      if (p.song) lines.push("Хочу услышать: " + p.song);
+    }
+    if (p.note) lines.push("От меня: " + p.note);
+    return lines.join("\n");
+  }
+
+  function showResult(p, text, sent, reason) {
+    var first = p.name.split(/\s+/)[0];
+    var title = $("#result-title");
+    var hint = $("#result-hint");
+    var manual = $("#manual");
+    var ownerNote = $("#owner-note");
+    if (sent) {
+      title.textContent = "Спасибо, " + first + "!";
+      hint.textContent = p.attend === "yes"
+        ? "Мы получили ваш ответ и ждём вас 21 января."
+        : "Мы получили ваш ответ. Жаль, что вы не сможете быть с нами.";
+      manual.hidden = true;
+    } else {
+      title.textContent = "Ответ почти готов";
+      hint.textContent = reason === "network"
+        ? "Не получилось отправить ответ: проверьте интернет и попробуйте ещё раз. Если не выйдет, скопируйте текст ниже и отправьте его нам в мессенджере."
+        : "Скопируйте текст ниже и отправьте его Ильдару или Камиле в мессенджере.";
+      $("#result-text").value = text;
+      $("#result-status").textContent = "";
+      if (reason === "nourl") {
+        ownerNote.textContent = "Для владельца сайта: адрес таблицы не вставлен в index.html (переменная APPS_SCRIPT_URL пуста).";
+        ownerNote.hidden = false;
+      } else if (reason === "badurl") {
+        ownerNote.textContent = "Для владельца сайта: адрес таблицы указан неверно, он должен начинаться с https://script.google.com/ и заканчиваться на /exec.";
+        ownerNote.hidden = false;
+      } else {
+        ownerNote.hidden = true;
+      }
+      manual.hidden = false;
+    }
+    form.hidden = true;
+    $("#result").hidden = false;
+    title.focus();
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    showError("");
+    var name = $("#guest-name").value.trim();
+    var attend = attendValue();
+    if (!name) return showError("Напишите, пожалуйста, ваше имя.", $("#guest-name"));
+    if (!attend) return showError("Выберите, сможете ли вы прийти.");
+
+    var payload = {
+      name: name,
+      attend: attend,
+      guests: [],
+      drinks: [],
+      allergies: "",
+      song: "",
+      note: $("#note").value.trim(),
+      website: $("#website").value
+    };
+
+    if (attend === "yes") {
+      payload.guests.push({ name: name, dish: $("#my-dish").value });
+      var n = parseInt(extra.value, 10) || 0;
+      for (var i = 1; i <= n; i++) {
+        var gn = $("#ex-name-" + i).value.trim();
+        if (!gn) return showError("Напишите имя гостя " + i + ".", $("#ex-name-" + i));
+        payload.guests.push({ name: gn, dish: $("#ex-dish-" + i).value });
+      }
+      payload.drinks = Array.prototype.map.call(
+        form.querySelectorAll('input[name="drink"]:checked'),
+        function (c) { return c.value; }
+      );
+      payload.allergies = $("#allergies").value.trim();
+      payload.song = $("#song").value.trim();
+    }
+
+    var text = buildText(payload);
+
+    var url = String(APPS_SCRIPT_URL || "").trim();
+    if (!url) {
+      try { console.warn("APPS_SCRIPT_URL не задан"); } catch (x) {}
+      showResult(payload, text, false, "nourl");
+      return;
+    }
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[^\s]+\/exec$/.test(url)) {
+      try { console.warn("APPS_SCRIPT_URL указан неверно"); } catch (x) {}
+      showResult(payload, text, false, "badurl");
+      return;
+    }
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Отправляем…";
+    var restore = function () {
+      sendBtn.disabled = false;
+      sendBtn.textContent = "Отправить ответ";
+    };
+    fetch(url, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(function () {
+      restore();
+      showResult(payload, text, true, "");
+    }, function (err) {
+      restore();
+      try { console.warn("Не удалось отправить ответ:", err); } catch (x) {}
+      showResult(payload, text, false, "network");
+    });
+  });
+
+  /* Контакты для запасного варианта */
+  (function () {
+    var ul = $("#contacts");
+    CONTACTS.forEach(function (c) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = c.href; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = c.label;
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+  })();
+
+  $("#copy-result").addEventListener("click", function () {
+    var ta = $("#result-text");
+    var st = $("#result-status");
+    var fail = function () {
+      try { ta.focus(); ta.select(); } catch (e) {}
+      st.textContent = "Текст выделен, скопируйте его вручную.";
+    };
+    try {
+      navigator.clipboard.writeText(ta.value).then(function () {
+        st.textContent = "Скопировано. Осталось отправить нам в мессенджере.";
+      }, fail);
+    } catch (e) { fail(); }
+  });
+
+  $("#again").addEventListener("click", function () {
+    form.reset();
+    syncRows();
+    yesBlock.hidden = true;
+    showError("");
+    $("#result").hidden = true;
+    form.hidden = false;
+    $("#guest-name").focus();
+  });
+})();
+</script>
+</body>
+</html>
